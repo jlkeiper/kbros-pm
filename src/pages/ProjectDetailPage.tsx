@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { Plus, CheckCircle2 } from "lucide-react";
 import { AppLayout } from "../components/layout/AppLayout";
 import ProjectDetail from "../components/projects/ProjectDetail";
@@ -343,6 +343,11 @@ export default function ProjectDetailPage() {
 
   return (
     <AppLayout pageTitle={project.name}>
+      <div className="mb-4 text-sm text-[#a0a0b8]">
+        <Link to="/projects" className="hover:text-[#eee] transition-colors">Projects</Link>
+        <span className="mx-1.5">/</span>
+        <span className="text-[#eee]">{project.name}</span>
+      </div>
       <ProjectDetail
         project={project}
         tasksContent={tasksContent}

@@ -100,6 +100,21 @@ export default function ProjectDetail({
               </div>
             )}
 
+            {project.highlights && project.highlights.length > 0 && (
+              <div>
+                <h3 className="mb-2 text-sm font-medium text-[#a0a0b8]">
+                  Recent highlights
+                </h3>
+                <ul className="space-y-1">
+                  {project.highlights.map((h, i) => (
+                    <li key={i} className="text-sm text-[#a0a0b8]">
+                      • {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-4">
               {project.domain && (
                 <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">

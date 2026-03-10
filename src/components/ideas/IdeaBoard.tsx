@@ -6,6 +6,11 @@ import { Plus } from "lucide-react";
 import type { Idea, IdeaStage } from "../../lib/types";
 import IdeaCard from "./IdeaCard";
 
+function formatCategory(cat: string | null): string {
+  if (!cat) return '';
+  return cat.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
 interface IdeaBoardProps {
   ideas: Idea[];
   onUpdateStage: (id: string, stage: IdeaStage) => void;
@@ -42,7 +47,7 @@ function StageColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[200px] rounded-lg border border-white/[0.06] bg-[#1a1a2e] p-3 transition-colors ${
+      className={`min-h-[200px] min-w-[220px] w-[220px] rounded-lg border border-white/[0.06] bg-[#1a1a2e] p-3 transition-colors ${
         isOver ? "border-[#e94560]/50 bg-[#e94560]/5" : ""
       }`}
     >
@@ -231,7 +236,7 @@ export default function IdeaBoard({
               </p>
               {activeIdea.category && (
                 <span className="mt-1.5 inline-block rounded bg-[#e94560]/10 px-1.5 py-0.5 text-xs text-[#e94560]">
-                  {activeIdea.category}
+                  {formatCategory(activeIdea.category)}
                 </span>
               )}
             </div>

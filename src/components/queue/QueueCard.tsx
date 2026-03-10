@@ -46,7 +46,7 @@ export default function QueueCard({ item, onUpdate }: QueueCardProps) {
   return (
     <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-3">
       <div
-        className="flex cursor-pointer items-start gap-2"
+        className="group flex cursor-pointer items-start gap-2"
         onClick={() => setExpanded(!expanded)}
       >
         <span
@@ -68,9 +68,9 @@ export default function QueueCard({ item, onUpdate }: QueueCardProps) {
         </div>
 
         {expanded ? (
-          <ChevronDown className="h-4 w-4 shrink-0 text-[#a0a0b8]" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-[#a0a0b8] transition-colors group-hover:text-[#eee]" />
         ) : (
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#a0a0b8]" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-[#a0a0b8] transition-colors group-hover:text-[#eee]" />
         )}
       </div>
 

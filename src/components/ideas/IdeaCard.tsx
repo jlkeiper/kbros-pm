@@ -1,6 +1,11 @@
 import { useDraggable } from "@dnd-kit/core";
 import type { Idea } from "../../lib/types";
 
+function formatCategory(cat: string | null): string {
+  if (!cat) return '';
+  return cat.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
 interface IdeaCardProps {
   idea: Idea;
   onClick: () => void;
@@ -24,7 +29,7 @@ export default function IdeaCard({ idea, onClick }: IdeaCardProps) {
       style={style}
       {...listeners}
       {...attributes}
-      className={`cursor-grab rounded-lg border border-white/[0.06] bg-[#16213e] p-3 transition-shadow active:cursor-grabbing ${
+      className={`min-w-[200px] cursor-grab rounded-lg border border-white/[0.06] bg-[#16213e] p-3 transition-shadow active:cursor-grabbing ${
         isDragging ? "z-50 opacity-50 shadow-lg" : "hover:border-white/10"
       }`}
       onClick={(e) => {
@@ -34,11 +39,11 @@ export default function IdeaCard({ idea, onClick }: IdeaCardProps) {
         }
       }}
     >
-      <p className="text-sm font-medium text-[#eee]">{idea.name}</p>
+      <p className="break-words text-sm font-medium text-[#eee]">{idea.name}</p>
 
       {idea.category && (
         <span className="mt-1.5 inline-block rounded bg-[#e94560]/10 px-1.5 py-0.5 text-xs text-[#e94560]">
-          {idea.category}
+          {formatCategory(idea.category)}
         </span>
       )}
 

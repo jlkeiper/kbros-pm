@@ -154,13 +154,13 @@ export default function ProjectTable({
                   {project.name}
                 </Link>
               </td>
-              <td className="px-4 py-3">
+              <td className="min-w-[110px] whitespace-nowrap px-4 py-3">
                 <span
                   className={
                     statusColors[project.status] ?? "text-neutral-400"
                   }
                 >
-                  {project.status.replace("_", " ")}
+                  {project.status === "IN_PROGRESS" ? "In Progress" : project.status.replace("_", " ")}
                 </span>
               </td>
               <td className="px-4 py-3">

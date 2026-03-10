@@ -28,9 +28,12 @@ export function AlertStrip({ alerts }: AlertStripProps) {
     setDismissed((prev) => new Set(prev).add(id));
   }
 
+  const displayAlerts = visibleAlerts.slice(0, 3);
+  const overflowCount = visibleAlerts.length - displayAlerts.length;
+
   return (
-    <div className="flex flex-wrap gap-2">
-      {visibleAlerts.map((alert) => (
+    <div className="flex flex-wrap items-center gap-2">
+      {displayAlerts.map((alert) => (
         <div
           key={alert.id}
           className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${severityStyles[alert.severity]}`}
@@ -45,6 +48,9 @@ export function AlertStrip({ alerts }: AlertStripProps) {
           </button>
         </div>
       ))}
+      {overflowCount > 0 && (
+        <span className="text-xs text-[#a0a0b8]">+ {overflowCount} more</span>
+      )}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export function TopBar({ pageTitle, lastRunAt, veraStatus }: TopBarProps) {
         <span className="text-[#a0a0b8]">Vera</span>
         <Circle size={8} className={`fill-current ${dotColor}`} />
         <span className="text-[#a0a0b8]">
-          {lastRunAt ? formatRelativeTime(lastRunAt) : "No data"}
+          {lastRunAt ? formatRelativeTime(lastRunAt) : "Awaiting first run"}
         </span>
       </div>
     </header>
