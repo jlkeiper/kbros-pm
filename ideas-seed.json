@@ -1,0 +1,62 @@
+{
+  "lastUpdated": "2026-03-10T12:00:00Z",
+  "summary": {
+    "totalRaw": 69,
+    "totalViable": 3,
+    "categories": 9
+  },
+  "viableConcepts": [
+    {
+      "id": "mental-health-agent",
+      "name": "MentalHealthAgent",
+      "stage": "Viable",
+      "viabilityScore": 8.1,
+      "description": "AI Therapy Journey Coordinator — end-to-end healthcare coordination",
+      "investmentRequired": "$850K",
+      "marketSize": "$240B",
+      "fiveYearARR": "$12.8M",
+      "priority": "Tier 1",
+      "notes": "Highest confidence. Regulatory moats. HIPAA compliance barrier creates defensibility."
+    },
+    {
+      "id": "farm-to-table-agent",
+      "name": "FarmToTableAgent",
+      "stage": "Viable",
+      "viabilityScore": 7.8,
+      "description": "AI Local Food Supply Chain Coordinator — reduces waste 40%, costs 25%",
+      "investmentRequired": "$720K",
+      "marketSize": "$88B",
+      "fiveYearARR": "$12.2M",
+      "priority": "Strong B2B",
+      "notes": "B2B SaaS revenue ($199-799/mo). ESG trends driving corporate demand."
+    },
+    {
+      "id": "creative-workflow-agent",
+      "name": "CreativeWorkflowAgent",
+      "stage": "Viable",
+      "viabilityScore": 7.5,
+      "description": "AI Creative Project Coordinator — complete workflow orchestration for creative workers",
+      "investmentRequired": "$650K",
+      "marketSize": "$985B",
+      "fiveYearARR": "$11.8M",
+      "priority": "Fastest Implementation",
+      "notes": "Multiple revenue streams. Fastest to implement. 5.2M US creative workers target."
+    }
+  ],
+  "rawIdeas": {
+    "accessibility-assistance": 13,
+    "productivity-tools": 13,
+    "entertainment-games": 12,
+    "social-professional": 10,
+    "safety-security": 7,
+    "education-learning": 5,
+    "health-wellness": 4,
+    "travel-navigation": 4,
+    "home-organization": 1
+  },
+  "topRawCategories": [
+    "accessibility-assistance (13 ideas)",
+    "productivity-tools (13 ideas)",
+    "entertainment-games (12 ideas)"
+  ]
+}

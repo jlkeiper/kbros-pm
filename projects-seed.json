@@ -1,0 +1,639 @@
+{
+  "lastUpdated": "2026-03-10T19:01:01.709Z",
+  "pmLastRun": "2026-03-10T19:00:00Z",
+  "projects": [
+    {
+      "id": "kbrosleather",
+      "name": "KBros Leather E-Commerce",
+      "domain": "kbrosleather.com",
+      "status": "IN_PROGRESS",
+      "description": "E-commerce site for KBros Leather handmade goods. Migrating from MongoDB/Lambda to Supabase.",
+      "priority": "high",
+      "targetDate": null,
+      "blockers": [
+        "Mid-migration to Supabase"
+      ],
+      "openTasks": 1,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Security fixes applied (credentials, JWT)",
+        "kbrosleather.com 200 ✅",
+        "dev.kbrosleather.com 200 ✅",
+        "research.kbrosleather.com live"
+      ],
+      "stale": false,
+      "repo": "kbros/kbrosleather.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "cozi-mcp",
+      "name": "Cozi MCP",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Unofficial MCP server for Cozi Family Organizer — AI access to calendar, lists, family info.",
+      "priority": "high",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 3,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Branch add-local-server-and-mcporter-docs updated Mar 9",
+        "Local stdio server added (server_local.py)",
+        "mcporter integration docs added",
+        "Branch not yet merged to main"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/cozi_mcp",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "sabobingo",
+      "name": "SaboBingo",
+      "domain": "sabobingo.com",
+      "status": "DEPLOYED",
+      "description": "PWA BINGO game based on OSS Simple Sabotage Field Manual — mark corporate sabotage in meetings.",
+      "priority": "high",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 2,
+      "lastActivity": "2026-02-18",
+      "highlights": [
+        "sabobingo.com 200 ✅",
+        "Stripe payments live (3-tier)",
+        "OAuth + dark mode complete",
+        "20 days since last commit — stable but idle"
+      ],
+      "stale": true,
+      "repo": "jlkeiper/sabobingo.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "kbros-research",
+      "name": "KBros Research",
+      "domain": "research.kbrosleather.com",
+      "status": "IN_PROGRESS",
+      "description": "Product research dashboard for KBros Leather — market data, competitor pricing, Etsy reports.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 3,
+      "lastActivity": "2026-03-10",
+      "highlights": [
+        "COGS calculator and pricing tool added",
+        "Product sourcing system built",
+        "CLAUDE.md with deploy workflow added",
+        "research.kbrosleather.com live on CloudFront"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/kbros-research",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "crewweather",
+      "name": "CrewWeather",
+      "domain": "crewweather.com",
+      "status": "IN_PROGRESS",
+      "description": "Crew weather forecasting app for outdoor work crews.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 1,
+      "lastActivity": "2026-03-06",
+      "highlights": [
+        "Email migrated Resend → SendGrid",
+        "Production security hardening",
+        "Team invite flow added",
+        "ai-ui-build worktree active"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/crewweather.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "mercatalk",
+      "name": "MercaTalk",
+      "domain": "mercatalk.com",
+      "status": "IN_PROGRESS",
+      "description": "Platform-agnostic e-commerce management app with AI assistant integration.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [
+        "🟡 Review 2 unaliased legacy CloudFront dists (E32JOZWNTIE2K1, E3O1G5Z17WX20P) — disable if unused"
+      ],
+      "openTasks": 1,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Active feature work on chat/support backend",
+        "mercatalk.com live ✅",
+        "38 local branches — cleanup needed"
+      ],
+      "stale": false,
+      "repo": "kbros/mercatalk",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "shorecast",
+      "name": "ShorecastApp",
+      "domain": "shorecast.kbroscode.com",
+      "status": "IN_PROGRESS",
+      "description": "Marine conditions dashboard with Go/No-Go engine for kayakers, SUP paddlers, shore fishers.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 1,
+      "lastActivity": "2026-02-28",
+      "highlights": [
+        "Rebranded to ShoreCast",
+        "Dark mode + docs suite added",
+        "shorecast.kbroscode.com live ✅",
+        "10 days idle — uncommitted changes pending"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/shorecast-your-coastal-compass",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "triagemail",
+      "name": "TriageMail",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Electron desktop email client.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-26",
+      "highlights": [
+        "Routing, component library, data layer, keyboard shortcuts added",
+        "12 days idle"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/triagemail",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "infocus",
+      "name": "InFocus",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Smart email triage for multiple Gmail accounts.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 1,
+      "lastActivity": "2026-02-20",
+      "highlights": [
+        "63 tests at 70% coverage",
+        "50 real Gmail emails wired",
+        "Keyboard nav + virtual list",
+        "18 days idle — STALE"
+      ],
+      "stale": true,
+      "repo": "jlkeiper/in-focus",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "acpx-harness",
+      "name": "ACPX Harness",
+      "domain": null,
+      "status": "PLANNING",
+      "description": "OpenClaw plugin for APEX engineering excellence platform at CNA.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Planning phase"
+      ],
+      "stale": false,
+      "repo": null,
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "propknot",
+      "name": "PropKnot",
+      "domain": "propknot.com",
+      "status": "IN_PROGRESS",
+      "description": "Property management platform — hub, portal, desk, keep, threads, shared UI, and API.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-01-13",
+      "highlights": [
+        "8-repo ecosystem",
+        "propknot.com + keep.propknot.com live ✅",
+        "All repos ~7-8 weeks idle",
+        "AJ Keiper is primary dev"
+      ],
+      "stale": true,
+      "repo": "kbros/propknot-hub",
+      "primaryDev": "AJ Keiper"
+    },
+    {
+      "id": "listing-maximizer",
+      "name": "Listing Maximizer",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Etsy OAuth integration tool for maximizing shop listings.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Etsy OAuth in progress",
+        "Client (11 months old, initial commit only)"
+      ],
+      "stale": false,
+      "repo": "kbros/listing-maximizer",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "devpulse",
+      "name": "DevPulse Insights",
+      "domain": "getdevpulse.com",
+      "status": "TOOL",
+      "description": "Aggregate commits, PRs, AI tool usage into productivity scores for engineering teams.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 1,
+      "lastActivity": "2026-02-19",
+      "highlights": [
+        "Marketing site at getdevpulse.com functional",
+        "Uncommitted changes pending",
+        "19 days idle"
+      ],
+      "stale": true,
+      "repo": "jlkeiper/dev-pulse-insights",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "etsy-data-collector",
+      "name": "Etsy Data Collector",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Chrome extension for scraping and collecting Etsy shop listings data.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Last commit 3 weeks ago"
+      ],
+      "stale": false,
+      "repo": "kbros/etsy-data-collector",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "everbee-data-collector",
+      "name": "Everbee Data Collector",
+      "domain": null,
+      "status": "IN_PROGRESS",
+      "description": "Chrome extension for collecting Everbee Etsy analytics data.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Last commit 3 weeks ago"
+      ],
+      "stale": false,
+      "repo": "kbros/everbee-data-collector",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "runwaydelay",
+      "name": "RunwayDelay",
+      "domain": "runwaydelay.com",
+      "status": "IN_PROGRESS",
+      "description": "Airport delay risk prediction dashboard — predicts system stress 6-24h ahead.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [
+        "Route53 zone exists but CloudFront not set up — not yet deployed"
+      ],
+      "openTasks": 1,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Route53 zone exists",
+        "CloudFront not configured yet"
+      ],
+      "stale": false,
+      "repo": "kbros/runwaydelay.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "kbros-pm",
+      "name": "KBros PM",
+      "domain": "pm.kbroscode.com",
+      "status": "IN_PROGRESS",
+      "description": "Full-stack project management app — replaces static dashboard. Vite + React + Supabase. Vera writes live data, Jeremy manages via UI.",
+      "priority": "high",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-03-10",
+      "highlights": [
+        "PRD written",
+        "Supabase project to be provisioned",
+        "Replaces static pm-dashboard"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/pm-dashboard",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "kbroscode",
+      "name": "KBros Code",
+      "domain": "kbroscode.com",
+      "status": "DEPLOYED",
+      "description": "Company website for KBros — 'Simple tools. Solid code.'",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [
+        "🔴 kbroscode.com returning HTTP 000 (connection failure). No CloudFront alias found in AWS — possible drift or external hosting."
+      ],
+      "openTasks": 1,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Site health check FAILED (000)",
+        "No CloudFront alias found — may be hosted on Vercel/Netlify or DNS broken"
+      ],
+      "stale": false,
+      "repo": "kbros/kbroscode.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "findgamestores",
+      "name": "FindGameStores",
+      "domain": "findgamestores.com",
+      "status": "DEPLOYED",
+      "description": "Tabletop game store finder.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "findgamestores.com 200 ✅"
+      ],
+      "stale": false,
+      "repo": "jlkeiper/tabletop-tints",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "wiggleandwagco",
+      "name": "Wiggle and Wag Co",
+      "domain": "wiggleandwagco.com",
+      "status": "DEPLOYED",
+      "description": "Etsy store redirect — S3 bucket redirects wiggleandwagco.com to Etsy shop.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [
+        "⚠️ wiggleandwagco.com returning HTTP 000 — S3 redirect may be misconfigured or domain DNS broken"
+      ],
+      "openTasks": 1,
+      "lastActivity": "2026-03-09",
+      "highlights": [
+        "Site health check returned 000 — S3 redirect failing"
+      ],
+      "stale": false,
+      "repo": null,
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "ssprincessparties",
+      "name": "SS Princess Parties",
+      "domain": "ssprincessparties.com",
+      "status": "DEPLOYED",
+      "description": "Sweet Sisters Princess Parties website.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "ssprincessparties.com 200 ✅"
+      ],
+      "stale": false,
+      "repo": "kbros/ssprincessparties.com",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "etsy-finances",
+      "name": "Etsy Finances",
+      "domain": null,
+      "status": "TOOL",
+      "description": "Dashboard for analyzing Etsy shop financial statements from CSV exports.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Functional. Financial CSVs are gitignored."
+      ],
+      "stale": false,
+      "repo": "jlkeiper/etsy-finances",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "fb-marketplace-extension",
+      "name": "FB Marketplace Extension",
+      "domain": null,
+      "status": "TOOL",
+      "description": "Chrome extension for enhanced Facebook Marketplace search with saved alerts and price tracking.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Functional."
+      ],
+      "stale": false,
+      "repo": "jlkeiper/fb-marketplace-extension",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "label-ease",
+      "name": "LabelEase",
+      "domain": null,
+      "status": "PAUSED",
+      "description": "Generate and print QR code stickers for storage tubs with multimedia content and AI.",
+      "priority": "high",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 1,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Jeremy flagged as worth following up",
+        "Strong concept — QR + multimedia + AI",
+        "Potential product"
+      ],
+      "stale": false,
+      "repo": "kbros/label-ease",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "reciprint",
+      "name": "Reciprint",
+      "domain": null,
+      "status": "PAUSED",
+      "description": "Mobile app — AWS Lambda chain processes food images to extract and generate recipes.",
+      "priority": "medium",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "Neat architecture. Worth revisiting."
+      ],
+      "stale": false,
+      "repo": "kbros/reciprint",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "chime-in",
+      "name": "ChimeIn",
+      "domain": null,
+      "status": "PAUSED",
+      "description": "Crowd-sourced audio feedback app for talent shows.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [
+        "S3 bucket not publicly accessible (400)"
+      ],
+      "openTasks": 1,
+      "lastActivity": "2018-01-01",
+      "highlights": [
+        "Files intact in S3 since 2018",
+        "Could be revived for next talent show"
+      ],
+      "stale": true,
+      "repo": "kbros/chime-in",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "ai-kitchen-companion",
+      "name": "AI Kitchen Companion",
+      "domain": null,
+      "status": "PAUSED",
+      "description": "Website and app for a YouTube cooking channel. ChatGPT generates recipes; Jeremy documents results.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [
+        "YouTube channel never launched"
+      ],
+      "openTasks": 0,
+      "lastActivity": "2026-02-17",
+      "highlights": [
+        "2 full seasons scripted",
+        "Blocked on YouTube commitment"
+      ],
+      "stale": false,
+      "repo": "kbros/ai-kitchen-companion",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "judgy",
+      "name": "Judgy",
+      "domain": null,
+      "status": "TOOL",
+      "description": "Hackathon judging support app.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2019-01-01",
+      "highlights": [
+        "7 years old. Stable. Pull out for hackathons."
+      ],
+      "stale": false,
+      "repo": "kbros/judgy",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "soundboard",
+      "name": "Soundboard",
+      "domain": null,
+      "status": "TOOL",
+      "description": "Web app to launch songs for talent shows.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2019-01-01",
+      "highlights": [
+        "7 years old. Stable. Pull out for talent shows."
+      ],
+      "stale": false,
+      "repo": "kbros/soundboard",
+      "primaryDev": "Jeremy Keiper"
+    },
+    {
+      "id": "appgenesis-ai",
+      "name": "AppGenesis.AI",
+      "domain": "appgenesis.ai",
+      "status": "ARCHIVED",
+      "description": "Website for a planned app consulting company. Never launched.",
+      "priority": "low",
+      "targetDate": null,
+      "blockers": [],
+      "openTasks": 0,
+      "lastActivity": "2024-01-01",
+      "highlights": [
+        "Concept abandoned. Domain may still be registered."
+      ],
+      "stale": true,
+      "repo": "kbros/appgenesis.ai",
+      "primaryDev": "Jeremy Keiper"
+    }
+  ],
+  "awsAlerts": [
+    {
+      "type": "DRIFT_WARNING",
+      "severity": "high",
+      "project": "kbroscode",
+      "message": "kbroscode.com returns HTTP 000 and has no CloudFront alias in AWS. Site may be hosted externally or DNS is broken."
+    },
+    {
+      "type": "SITE_DOWN",
+      "severity": "medium",
+      "project": "wiggleandwagco",
+      "message": "wiggleandwagco.com returns HTTP 000 — S3 redirect may be misconfigured."
+    },
+    {
+      "type": "ORPHAN_CLOUDFRONT",
+      "severity": "medium",
+      "message": "5 unaliased CloudFront distributions detected — potential cost waste.",
+      "distributions": [
+        {
+          "id": "E32JOZWNTIE2K1",
+          "note": "dev-mercatalk-website (known orphan)"
+        },
+        {
+          "id": "E3O1G5Z17WX20P",
+          "note": "demo-mercatalk-website (known orphan)"
+        },
+        {
+          "id": "E28CMFM8OWG977",
+          "note": "S3 origin: 8csleqd-znbuybq.s3.us-east-1.amazonaws.com — unidentified"
+        },
+        {
+          "id": "EBFRY70FFH1JD",
+          "note": "API GW origin: po9ypv39j0.execute-api.us-east-1.amazonaws.com — unidentified"
+        },
+        {
+          "id": "EKC72A2HK6DWN",
+          "note": "API GW origin: 8pnhhrkd8a.execute-api.us-east-1.amazonaws.com — unidentified"
+        }
+      ]
+    }
+  ]
+}
