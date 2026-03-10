@@ -92,6 +92,8 @@ export default function ProjectsPage() {
         primary_dev: null,
         stale: false,
         last_activity: null,
+        highlights: [],
+        target_date: null,
       } as Parameters<typeof createProject>[0]);
       setShowModal(false);
       resetForm();
@@ -115,7 +117,7 @@ export default function ProjectsPage() {
     return (
       <AppLayout pageTitle="Projects">
         <div className="flex items-center justify-center py-20">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#e94560] border-t-transparent" />
         </div>
       </AppLayout>
     );
@@ -128,7 +130,7 @@ export default function ProjectsPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value as ProjectStatus | "all")}
-            className="rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-1.5 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+            className="rounded border border-white/[0.06] bg-[#16213e] px-3 py-1.5 text-sm text-[#eee] outline-none focus:border-[#e94560]"
           >
             <option value="all">All Statuses</option>
             {statusOptions.map((s) => (
@@ -141,7 +143,7 @@ export default function ProjectsPage() {
           <select
             value={filterPriority}
             onChange={(e) => setFilterPriority(e.target.value as ProjectPriority | "all")}
-            className="rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-1.5 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+            className="rounded border border-white/[0.06] bg-[#16213e] px-3 py-1.5 text-sm text-[#eee] outline-none focus:border-[#e94560]"
           >
             <option value="all">All Priorities</option>
             {priorityOptions.map((p) => (
@@ -151,12 +153,12 @@ export default function ProjectsPage() {
             ))}
           </select>
 
-          <label className="flex items-center gap-2 text-sm text-[#666]">
+          <label className="flex items-center gap-2 text-sm text-[#a0a0b8]">
             <input
               type="checkbox"
               checked={filterStale}
               onChange={(e) => setFilterStale(e.target.checked)}
-              className="rounded accent-amber-500"
+              className="rounded accent-[#e94560]"
             />
             Stale only
           </label>
@@ -164,7 +166,7 @@ export default function ProjectsPage() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 rounded bg-amber-500 px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-amber-400"
+          className="flex items-center gap-1.5 rounded bg-[#e94560] px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-[#ff6b81]"
         >
           <Plus className="h-4 w-4" />
           New Project
@@ -187,7 +189,7 @@ export default function ProjectsPage() {
       >
         <form onSubmit={handleCreate} className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#666]">
+            <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
               ID (slug)
             </label>
             <input
@@ -196,12 +198,12 @@ export default function ProjectsPage() {
               onChange={(e) => setFormId(e.target.value)}
               placeholder="my-project"
               required
-              className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+              className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#666]">
+            <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
               Name
             </label>
             <input
@@ -210,12 +212,12 @@ export default function ProjectsPage() {
               onChange={(e) => setFormName(e.target.value)}
               placeholder="My Project"
               required
-              className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+              className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#666]">
+            <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
               Description
             </label>
             <textarea
@@ -223,13 +225,13 @@ export default function ProjectsPage() {
               onChange={(e) => setFormDescription(e.target.value)}
               placeholder="Optional description..."
               rows={2}
-              className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+              className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Domain
               </label>
               <input
@@ -237,11 +239,11 @@ export default function ProjectsPage() {
                 value={formDomain}
                 onChange={(e) => setFormDomain(e.target.value)}
                 placeholder="example.com"
-                className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Repo
               </label>
               <input
@@ -249,20 +251,20 @@ export default function ProjectsPage() {
                 value={formRepo}
                 onChange={(e) => setFormRepo(e.target.value)}
                 placeholder="https://github.com/..."
-                className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Status
               </label>
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as ProjectStatus)}
-                className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               >
                 {statusOptions.map((s) => (
                   <option key={s} value={s}>
@@ -272,13 +274,13 @@ export default function ProjectsPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Priority
               </label>
               <select
                 value={formPriority}
                 onChange={(e) => setFormPriority(e.target.value as ProjectPriority)}
-                className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               >
                 {priorityOptions.map((p) => (
                   <option key={p} value={p}>
@@ -296,14 +298,14 @@ export default function ProjectsPage() {
                 setShowModal(false);
                 resetForm();
               }}
-              className="rounded px-3 py-1.5 text-sm text-[#666] transition-colors hover:text-[#f0f0f0]"
+              className="rounded px-3 py-1.5 text-sm text-[#a0a0b8] transition-colors hover:text-[#eee]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creating}
-              className="rounded bg-amber-500 px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-amber-400 disabled:opacity-50"
+              className="rounded bg-[#e94560] px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-[#ff6b81] disabled:opacity-50"
             >
               {creating ? "Creating..." : "Create Project"}
             </button>

@@ -36,6 +36,8 @@ export interface Project {
   primary_dev: string | null;
   stale: boolean;
   last_activity: string | null;
+  highlights: string[] | null;
+  target_date: string | null;
   created_at: string;
   updated_at: string;
 }

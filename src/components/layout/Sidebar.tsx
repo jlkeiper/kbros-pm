@@ -21,9 +21,9 @@ export function Sidebar() {
   const { signOut } = useAuth();
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-[240px] bg-[#1a1a1a] border-r border-[#2a2a2a] flex flex-col z-20">
-      <div className="px-5 py-4 border-b border-[#2a2a2a]">
-        <h1 className="text-xl font-bold text-amber-500 tracking-tight">
+    <aside className="fixed left-0 top-0 h-screen w-[240px] bg-[#16213e] border-r border-white/[0.06] flex flex-col z-20">
+      <div className="px-5 py-4 border-b border-white/[0.06]">
+        <h1 className="text-xl font-bold text-[#e94560] tracking-tight">
           KBros PM
         </h1>
       </div>
@@ -37,8 +37,8 @@ export function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                 isActive
-                  ? "text-amber-500 bg-amber-500/10"
-                  : "text-[#f0f0f0] hover:bg-[#2a2a2a]"
+                  ? "text-[#e94560] bg-[#e94560]/10"
+                  : "text-[#eee] hover:bg-white/5"
               }`
             }
           >
@@ -48,10 +48,10 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="px-3 py-4 border-t border-[#2a2a2a]">
+      <div className="px-3 py-4 border-t border-white/[0.06]">
         <button
           onClick={() => void signOut()}
-          className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-[#666] hover:text-[#f0f0f0] hover:bg-[#2a2a2a] transition-colors w-full"
+          className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-[#a0a0b8] hover:text-[#eee] hover:bg-white/5 transition-colors w-full"
         >
           <LogOut size={18} />
           Sign Out

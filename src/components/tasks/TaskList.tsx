@@ -40,9 +40,9 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
 
   return (
     <div>
-      <div className="rounded-lg border border-[#2a2a2a] bg-[#0f0f0f]">
+      <div className="rounded-lg border border-white/[0.06] bg-[#1a1a2e]">
         {tasks.length === 0 && !showAddForm && (
-          <div className="px-4 py-8 text-center text-sm text-[#666]">
+          <div className="px-4 py-8 text-center text-sm text-[#a0a0b8]">
             No tasks yet
           </div>
         )}
@@ -52,9 +52,9 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
         ))}
 
         {showAddForm && (
-          <div className="space-y-3 border-t border-[#2a2a2a] bg-[#111] px-4 py-4 first:border-t-0">
+          <div className="space-y-3 border-t border-white/[0.06] bg-[#16213e] px-4 py-4 first:border-t-0">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Title
               </label>
               <input
@@ -62,13 +62,13 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="Task title..."
-                className="w-full rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#16213e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
                 autoFocus
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#666]">
+              <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                 Description
               </label>
               <textarea
@@ -76,13 +76,13 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
                 onChange={(e) => setNewDescription(e.target.value)}
                 placeholder="Optional description..."
                 rows={2}
-                className="w-full rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#16213e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#666]">
+                <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                   Priority
                 </label>
                 <select
@@ -92,7 +92,7 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
                       e.target.value as (typeof priorityOptions)[number],
                     )
                   }
-                  className="w-full rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                  className="w-full rounded border border-white/[0.06] bg-[#16213e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
                 >
                   {priorityOptions.map((p) => (
                     <option key={p} value={p}>
@@ -103,7 +103,7 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#666]">
+                <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
                   Assignee
                 </label>
                 <input
@@ -111,7 +111,7 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
                   value={newAssignee}
                   onChange={(e) => setNewAssignee(e.target.value)}
                   placeholder="Optional..."
-                  className="w-full rounded border border-[#2a2a2a] bg-[#1a1a1a] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                  className="w-full rounded border border-white/[0.06] bg-[#16213e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
                 />
               </div>
             </div>
@@ -119,13 +119,13 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setShowAddForm(false)}
-                className="rounded px-3 py-1.5 text-sm text-[#666] transition-colors hover:text-[#f0f0f0]"
+                className="rounded px-3 py-1.5 text-sm text-[#a0a0b8] transition-colors hover:text-[#eee]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleAdd}
-                className="rounded bg-amber-500 px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-amber-400"
+                className="rounded bg-[#e94560] px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-[#ff6b81]"
               >
                 Add Task
               </button>
@@ -137,7 +137,7 @@ export default function TaskList({ tasks, onAdd, onUpdate }: TaskListProps) {
       {!showAddForm && (
         <button
           onClick={() => setShowAddForm(true)}
-          className="mt-3 flex items-center gap-1.5 rounded px-3 py-1.5 text-sm text-[#666] transition-colors hover:text-amber-500"
+          className="mt-3 flex items-center gap-1.5 rounded px-3 py-1.5 text-sm text-[#a0a0b8] transition-colors hover:text-[#e94560]"
         >
           <Plus className="h-4 w-4" />
           Add Task

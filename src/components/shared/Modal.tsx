@@ -23,12 +23,12 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-lg rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] shadow-xl">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#2a2a2a]">
-          <h3 className="text-base font-semibold text-[#f0f0f0]">{title}</h3>
+      <div className="relative z-10 w-full max-w-lg rounded-lg bg-[#16213e] border border-white/[0.06] shadow-xl">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
+          <h3 className="text-base font-semibold text-[#eee]">{title}</h3>
           <button
             onClick={onClose}
-            className="text-[#666] hover:text-[#f0f0f0] transition-colors"
+            className="text-[#a0a0b8] hover:text-[#eee] transition-colors"
             aria-label="Close"
           >
             <X size={18} />

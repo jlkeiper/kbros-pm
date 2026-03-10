@@ -21,12 +21,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0f0f0f]">
-      <div className="w-full max-w-sm rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-8">
-        <h1 className="mb-1 text-center text-2xl font-bold text-amber-500">
+    <div className="flex min-h-screen items-center justify-center bg-[#1a1a2e]">
+      <div className="w-full max-w-sm rounded-lg border border-white/[0.06] bg-[#16213e] p-8">
+        <h1 className="mb-1 text-center text-2xl font-bold text-[#e94560]">
           KBros PM
         </h1>
-        <p className="mb-6 text-center text-sm text-[#666]">
+        <p className="mb-6 text-center text-sm text-[#a0a0b8]">
           Sign in to continue
         </p>
 
@@ -39,7 +39,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-1 block text-xs font-medium text-[#666]"
+                className="mb-1 block text-xs font-medium text-[#a0a0b8]"
               >
                 Email
               </label>
@@ -50,7 +50,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 required
-                className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+                className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               />
             </div>
 
@@ -61,7 +61,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || !email.trim()}
-              className="w-full rounded bg-amber-500 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded bg-[#e94560] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-[#ff6b81] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Sending..." : "Send Magic Link"}
             </button>

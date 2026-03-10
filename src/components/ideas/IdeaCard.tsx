@@ -24,8 +24,8 @@ export default function IdeaCard({ idea, onClick }: IdeaCardProps) {
       style={style}
       {...listeners}
       {...attributes}
-      className={`cursor-grab rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-3 transition-shadow active:cursor-grabbing ${
-        isDragging ? "z-50 opacity-50 shadow-lg" : "hover:border-[#3a3a3a]"
+      className={`cursor-grab rounded-lg border border-white/[0.06] bg-[#16213e] p-3 transition-shadow active:cursor-grabbing ${
+        isDragging ? "z-50 opacity-50 shadow-lg" : "hover:border-white/10"
       }`}
       onClick={(e) => {
         if (!isDragging) {
@@ -34,16 +34,16 @@ export default function IdeaCard({ idea, onClick }: IdeaCardProps) {
         }
       }}
     >
-      <p className="text-sm font-medium text-[#f0f0f0]">{idea.name}</p>
+      <p className="text-sm font-medium text-[#eee]">{idea.name}</p>
 
       {idea.category && (
-        <span className="mt-1.5 inline-block rounded bg-amber-500/10 px-1.5 py-0.5 text-xs text-amber-500">
+        <span className="mt-1.5 inline-block rounded bg-[#e94560]/10 px-1.5 py-0.5 text-xs text-[#e94560]">
           {idea.category}
         </span>
       )}
 
       {idea.description && (
-        <p className="mt-1.5 line-clamp-2 text-xs text-[#666]">
+        <p className="mt-1.5 line-clamp-2 text-xs text-[#a0a0b8]">
           {idea.description}
         </p>
       )}

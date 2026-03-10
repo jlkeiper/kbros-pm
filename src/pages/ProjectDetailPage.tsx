@@ -39,7 +39,7 @@ export default function ProjectDetailPage() {
     return (
       <AppLayout pageTitle={project?.name ?? "Project"}>
         <div className="flex items-center justify-center py-20">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#e94560] border-t-transparent" />
         </div>
       </AppLayout>
     );
@@ -122,12 +122,12 @@ export default function ProjectDetailPage() {
     <div>
       <div className="space-y-2">
         {blockers.length === 0 && !showBlockerForm && (
-          <p className="py-8 text-center text-sm text-[#666]">No blockers</p>
+          <p className="py-8 text-center text-sm text-[#a0a0b8]">No blockers</p>
         )}
         {blockers.map((b) => (
           <div
             key={b.id}
-            className="flex items-center justify-between rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-3"
+            className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-[#16213e] p-3"
           >
             <div className="flex items-center gap-3">
               <Badge
@@ -141,7 +141,7 @@ export default function ProjectDetailPage() {
                 }
               />
               <span
-                className={`text-sm ${b.resolved_at ? "text-[#666] line-through" : "text-[#f0f0f0]"}`}
+                className={`text-sm ${b.resolved_at ? "text-[#a0a0b8] line-through" : "text-[#eee]"}`}
               >
                 {b.description}
               </span>
@@ -162,10 +162,10 @@ export default function ProjectDetailPage() {
       {showBlockerForm ? (
         <form
           onSubmit={handleAddBlocker}
-          className="mt-3 space-y-3 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4"
+          className="mt-3 space-y-3 rounded-lg border border-white/[0.06] bg-[#16213e] p-4"
         >
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#666]">
+            <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
               Description
             </label>
             <input
@@ -173,18 +173,18 @@ export default function ProjectDetailPage() {
               value={blockerDesc}
               onChange={(e) => setBlockerDesc(e.target.value)}
               placeholder="Describe the blocker..."
-              className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+              className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
               autoFocus
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#666]">
+            <label className="mb-1 block text-xs font-medium text-[#a0a0b8]">
               Severity
             </label>
             <select
               value={blockerSeverity}
               onChange={(e) => setBlockerSeverity(e.target.value as BlockerSeverity)}
-              className="w-full rounded border border-[#2a2a2a] bg-[#0f0f0f] px-3 py-2 text-sm text-[#f0f0f0] outline-none focus:border-amber-500"
+              className="w-full rounded border border-white/[0.06] bg-[#1a1a2e] px-3 py-2 text-sm text-[#eee] outline-none focus:border-[#e94560]"
             >
               <option value="high">High</option>
               <option value="medium">Medium</option>
@@ -195,13 +195,13 @@ export default function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setShowBlockerForm(false)}
-              className="rounded px-3 py-1.5 text-sm text-[#666] transition-colors hover:text-[#f0f0f0]"
+              className="rounded px-3 py-1.5 text-sm text-[#a0a0b8] transition-colors hover:text-[#eee]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded bg-amber-500 px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-amber-400"
+              className="rounded bg-[#e94560] px-3 py-1.5 text-sm font-medium text-black transition-colors hover:bg-[#ff6b81]"
             >
               Add Blocker
             </button>
@@ -210,7 +210,7 @@ export default function ProjectDetailPage() {
       ) : (
         <button
           onClick={() => setShowBlockerForm(true)}
-          className="mt-3 flex items-center gap-1.5 rounded px-3 py-1.5 text-sm text-[#666] transition-colors hover:text-amber-500"
+          className="mt-3 flex items-center gap-1.5 rounded px-3 py-1.5 text-sm text-[#a0a0b8] transition-colors hover:text-[#e94560]"
         >
           <Plus className="h-4 w-4" />
           Add Blocker
@@ -222,26 +222,26 @@ export default function ProjectDetailPage() {
   const healthContent = (
     <div>
       {healthChecks.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[#666]">
+        <p className="py-8 text-center text-sm text-[#a0a0b8]">
           No health checks recorded
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-[#2a2a2a]">
+        <div className="overflow-x-auto rounded-lg border border-white/[0.06]">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#2a2a2a] bg-[#1a1a1a]">
+            <thead className="border-b border-white/[0.06] bg-[#16213e]">
               <tr>
-                <th className="px-4 py-3 font-medium text-[#666]">URL</th>
-                <th className="px-4 py-3 font-medium text-[#666]">Status</th>
-                <th className="px-4 py-3 font-medium text-[#666]">Checked At</th>
+                <th className="px-4 py-3 font-medium text-[#a0a0b8]">URL</th>
+                <th className="px-4 py-3 font-medium text-[#a0a0b8]">Status</th>
+                <th className="px-4 py-3 font-medium text-[#a0a0b8]">Checked At</th>
               </tr>
             </thead>
             <tbody>
               {healthChecks.map((hc) => (
                 <tr
                   key={hc.id}
-                  className="border-b border-[#2a2a2a] last:border-b-0"
+                  className="border-b border-white/[0.06] last:border-b-0"
                 >
-                  <td className="px-4 py-3 text-[#f0f0f0]">{hc.url}</td>
+                  <td className="px-4 py-3 text-[#eee]">{hc.url}</td>
                   <td className="px-4 py-3">
                     {hc.status_code !== null ? (
                       <span
@@ -254,10 +254,10 @@ export default function ProjectDetailPage() {
                         {hc.status_code}
                       </span>
                     ) : (
-                      <span className="text-[#666]">--</span>
+                      <span className="text-[#a0a0b8]">--</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-[#666]">
+                  <td className="px-4 py-3 text-[#a0a0b8]">
                     {new Date(hc.checked_at).toLocaleString()}
                   </td>
                 </tr>
@@ -274,20 +274,20 @@ export default function ProjectDetailPage() {
   const veraContent = (
     <div>
       {recentReports.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[#666]">No reports yet</p>
+        <p className="py-8 text-center text-sm text-[#a0a0b8]">No reports yet</p>
       ) : (
         <div className="space-y-3">
           {recentReports.map((r) => (
             <div
               key={r.id}
-              className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a]"
+              className="rounded-lg border border-white/[0.06] bg-[#16213e]"
             >
               <button
                 onClick={() => toggleReport(r.id)}
                 className="flex w-full items-center justify-between px-4 py-3 text-left"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-sm text-[#666]">
+                  <span className="text-sm text-[#a0a0b8]">
                     {new Date(r.created_at).toLocaleString()}
                   </span>
                   <Badge
@@ -295,18 +295,18 @@ export default function ProjectDetailPage() {
                     variant={r.run_type === "full" ? "default" : "muted"}
                   />
                 </div>
-                <span className="text-xs text-[#666]">
+                <span className="text-xs text-[#a0a0b8]">
                   {expandedReports.has(r.id) ? "Collapse" : "Expand"}
                 </span>
               </button>
               {expandedReports.has(r.id) && (
-                <div className="border-t border-[#2a2a2a] px-4 py-3 space-y-3">
+                <div className="border-t border-white/[0.06] px-4 py-3 space-y-3">
                   {r.summary && (
-                    <p className="text-sm text-[#f0f0f0]">{r.summary}</p>
+                    <p className="text-sm text-[#eee]">{r.summary}</p>
                   )}
                   {Array.isArray(r.alerts) && r.alerts.length > 0 && (
                     <div className="space-y-1">
-                      <h4 className="text-xs font-medium text-[#666]">
+                      <h4 className="text-xs font-medium text-[#a0a0b8]">
                         Alerts
                       </h4>
                       {(r.alerts as { severity?: string; message?: string }[]).map(
@@ -323,12 +323,12 @@ export default function ProjectDetailPage() {
                   )}
                   <button
                     onClick={() => toggleRaw(r.id)}
-                    className="text-xs text-amber-500 hover:text-amber-400"
+                    className="text-xs text-[#e94560] hover:text-[#ff6b81]"
                   >
                     {showRawReports.has(r.id) ? "Hide Raw JSON" : "Show Raw JSON"}
                   </button>
                   {showRawReports.has(r.id) && (
-                    <pre className="max-h-64 overflow-auto rounded bg-[#0f0f0f] p-3 text-xs text-[#666]">
+                    <pre className="max-h-64 overflow-auto rounded bg-[#1a1a2e] p-3 text-xs text-[#a0a0b8]">
                       {JSON.stringify(r.raw, null, 2)}
                     </pre>
                   )}

@@ -15,7 +15,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, pageTitle, topBarProps }: AppLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#0f0f0f]">
+    <div className="min-h-screen bg-[#1a1a2e]">
       <Sidebar />
       <TopBar
         pageTitle={pageTitle}

@@ -120,20 +120,20 @@ export default function ProjectTable({
   ];
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-[#2a2a2a]">
+    <div className="overflow-x-auto rounded-lg border border-white/[0.06]">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-[#2a2a2a] bg-[#1a1a1a]">
+        <thead className="border-b border-white/[0.06] bg-[#16213e]">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="cursor-pointer px-4 py-3 font-medium text-[#666] transition-colors hover:text-[#f0f0f0]"
+                className="cursor-pointer px-4 py-3 font-medium text-[#a0a0b8] transition-colors hover:text-[#eee]"
                 onClick={() => handleSort(col.key)}
               >
                 <span className="flex items-center gap-1">
                   {col.label}
                   <ArrowUpDown
-                    className={`h-3.5 w-3.5 ${sortKey === col.key ? "text-amber-500" : ""}`}
+                    className={`h-3.5 w-3.5 ${sortKey === col.key ? "text-[#e94560]" : ""}`}
                   />
                 </span>
               </th>
@@ -144,12 +144,12 @@ export default function ProjectTable({
           {sorted.map((project) => (
             <tr
               key={project.id}
-              className="border-b border-[#2a2a2a] transition-colors last:border-b-0 hover:bg-[#1a1a1a]"
+              className="border-b border-white/[0.06] transition-colors last:border-b-0 hover:bg-[#16213e]"
             >
               <td className="px-4 py-3">
                 <Link
                   to={`/projects/${project.id}`}
-                  className="font-medium text-[#f0f0f0] hover:text-amber-500"
+                  className="font-medium text-[#eee] hover:text-[#e94560]"
                 >
                   {project.name}
                 </Link>
@@ -168,7 +168,7 @@ export default function ProjectTable({
                   <span
                     className={`h-2 w-2 rounded-full ${priorityDotColors[project.priority] ?? "bg-neutral-500"}`}
                   />
-                  <span className="capitalize text-[#f0f0f0]">
+                  <span className="capitalize text-[#eee]">
                     {project.priority}
                   </span>
                 </span>
@@ -179,19 +179,19 @@ export default function ProjectTable({
                     href={`https://${project.domain}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-amber-500 hover:underline"
+                    className="text-[#e94560] hover:underline"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {project.domain}
                   </a>
                 ) : (
-                  <span className="text-[#666]">—</span>
+                  <span className="text-[#a0a0b8]">—</span>
                 )}
               </td>
-              <td className="px-4 py-3 text-[#666]">
+              <td className="px-4 py-3 text-[#a0a0b8]">
                 {formatRelativeDate(project.last_activity)}
               </td>
-              <td className="px-4 py-3 text-[#f0f0f0]">
+              <td className="px-4 py-3 text-[#eee]">
                 {taskCounts[project.id] ?? 0}
               </td>
               <td className="px-4 py-3">
@@ -200,7 +200,7 @@ export default function ProjectTable({
                     {blockerCounts[project.id]}
                   </span>
                 ) : (
-                  <span className="text-[#666]">0</span>
+                  <span className="text-[#a0a0b8]">0</span>
                 )}
               </td>
             </tr>

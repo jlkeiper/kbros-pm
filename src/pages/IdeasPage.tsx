@@ -34,7 +34,7 @@ export default function IdeasPage() {
     return (
       <AppLayout pageTitle="Ideas Funnel">
         <div className="flex items-center justify-center py-20">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#e94560] border-t-transparent" />
         </div>
       </AppLayout>
     );

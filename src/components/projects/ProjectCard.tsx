@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CheckCircle2, AlertTriangle, ListTodo, Clock } from "lucide-react";
+import { CheckCircle2, AlertTriangle, ListTodo, Clock, Target } from "lucide-react";
 import type { Project } from "../../lib/types";
 
 interface ProjectCardProps {
@@ -7,6 +7,11 @@ interface ProjectCardProps {
   taskCount: number;
   blockerCount: number;
   healthStatus: "up" | "down" | "unknown";
+}
+
+function formatTargetDate(dateStr: string): string {
+  const d = new Date(dateStr + "T00:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
 const statusColors: Record<string, string> = {
@@ -61,7 +66,7 @@ export default function ProjectCard({
   return (
     <Link
       to={`/projects/${project.id}`}
-      className={`block rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4 border-l-2 ${borderClass} transition-colors hover:border-[#3a3a3a]`}
+      className={`block rounded-lg border border-white/[0.06] bg-[#16213e] p-4 border-l-2 ${borderClass} hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30 transition-all duration-150`}
     >
       <div className="mb-2 flex items-center justify-between">
         <span
@@ -75,12 +80,12 @@ export default function ProjectCard({
         />
       </div>
 
-      <h3 className="mb-1 text-lg font-semibold text-[#f0f0f0]">
+      <h3 className="mb-1 text-lg font-semibold text-[#eee]">
         {project.name}
       </h3>
 
       {project.domain && (
-        <div className="mb-1 flex items-center gap-1.5 text-sm text-[#666]">
+        <div className="mb-1 flex items-center gap-1.5 text-sm text-[#a0a0b8]">
           <span
             className={`h-2 w-2 rounded-full ${healthDotColors[healthStatus]}`}
           />
@@ -89,12 +94,22 @@ export default function ProjectCard({
       )}
 
       {project.description && (
-        <p className="mb-3 line-clamp-2 text-sm text-[#666]">
+        <p className="mb-2 line-clamp-2 text-sm text-[#a0a0b8]">
           {project.description}
         </p>
       )}
 
-      <div className="flex items-center gap-4 text-xs text-[#666]">
+      {project.highlights && project.highlights.length > 0 && (
+        <div className="mb-3 space-y-0.5">
+          {project.highlights.slice(0, 3).map((h, i) => (
+            <p key={i} className="text-xs text-[#a0a0b8]">
+              <span className="mr-1.5">&#8226;</span>{h}
+            </p>
+          ))}
+        </div>
+      )}
+
+      <div className="flex items-center gap-4 text-xs text-[#a0a0b8]">
         <span className="flex items-center gap-1">
           <ListTodo className="h-3.5 w-3.5" />
           {taskCount}
@@ -108,6 +123,12 @@ export default function ProjectCard({
           <span className="flex items-center gap-1">
             <CheckCircle2 className="h-3.5 w-3.5" />
             0
+          </span>
+        )}
+        {project.target_date && (
+          <span className="flex items-center gap-1">
+            <Target className="h-3.5 w-3.5" />
+            {formatTargetDate(project.target_date)}
           </span>
         )}
         <span className="ml-auto flex items-center gap-1">

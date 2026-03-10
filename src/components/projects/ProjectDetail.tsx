@@ -50,7 +50,7 @@ export default function ProjectDetail({
     <div>
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-[#f0f0f0]">
+          <h1 className="text-2xl font-bold text-[#eee]">
             {project.name}
           </h1>
           <span
@@ -62,25 +62,25 @@ export default function ProjectDetail({
             <span
               className={`h-2.5 w-2.5 rounded-full ${priorityDotColors[project.priority] ?? "bg-neutral-500"}`}
             />
-            <span className="text-sm capitalize text-[#666]">
+            <span className="text-sm capitalize text-[#a0a0b8]">
               {project.priority}
             </span>
           </span>
         </div>
         {project.primary_dev && (
-          <p className="text-sm text-[#666]">Dev: {project.primary_dev}</p>
+          <p className="text-sm text-[#a0a0b8]">Dev: {project.primary_dev}</p>
         )}
       </div>
 
-      <div className="mb-6 flex gap-1 border-b border-[#2a2a2a]">
+      <div className="mb-6 flex gap-1 border-b border-white/[0.06]">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === tab.key
-                ? "border-b-2 border-amber-500 text-amber-500"
-                : "text-[#666] hover:text-[#f0f0f0]"
+                ? "border-b-2 border-[#e94560] text-[#e94560]"
+                : "text-[#a0a0b8] hover:text-[#eee]"
             }`}
           >
             {tab.label}
@@ -93,24 +93,24 @@ export default function ProjectDetail({
           <div className="space-y-6">
             {project.description && (
               <div>
-                <h3 className="mb-2 text-sm font-medium text-[#666]">
+                <h3 className="mb-2 text-sm font-medium text-[#a0a0b8]">
                   Description
                 </h3>
-                <p className="text-[#f0f0f0]">{project.description}</p>
+                <p className="text-[#eee]">{project.description}</p>
               </div>
             )}
 
             <div className="grid grid-cols-2 gap-4">
               {project.domain && (
-                <div className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4">
-                  <h3 className="mb-1 text-sm font-medium text-[#666]">
+                <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">
+                  <h3 className="mb-1 text-sm font-medium text-[#a0a0b8]">
                     Domain
                   </h3>
                   <a
                     href={`https://${project.domain}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-amber-500 hover:underline"
+                    className="flex items-center gap-1.5 text-[#e94560] hover:underline"
                   >
                     {project.domain}
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -119,15 +119,15 @@ export default function ProjectDetail({
               )}
 
               {project.repo && (
-                <div className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4">
-                  <h3 className="mb-1 text-sm font-medium text-[#666]">
+                <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">
+                  <h3 className="mb-1 text-sm font-medium text-[#a0a0b8]">
                     Repository
                   </h3>
                   <a
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-amber-500 hover:underline"
+                    className="flex items-center gap-1.5 text-[#e94560] hover:underline"
                   >
                     {project.repo.replace("https://github.com/", "")}
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -137,27 +137,27 @@ export default function ProjectDetail({
             </div>
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4">
-                <h3 className="mb-1 text-sm font-medium text-[#666]">
+              <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">
+                <h3 className="mb-1 text-sm font-medium text-[#a0a0b8]">
                   Created
                 </h3>
-                <p className="text-[#f0f0f0]">
+                <p className="text-[#eee]">
                   {new Date(project.created_at).toLocaleDateString()}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4">
-                <h3 className="mb-1 text-sm font-medium text-[#666]">
+              <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">
+                <h3 className="mb-1 text-sm font-medium text-[#a0a0b8]">
                   Updated
                 </h3>
-                <p className="text-[#f0f0f0]">
+                <p className="text-[#eee]">
                   {new Date(project.updated_at).toLocaleDateString()}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4">
-                <h3 className="mb-1 text-sm font-medium text-[#666]">
+              <div className="rounded-lg border border-white/[0.06] bg-[#16213e] p-4">
+                <h3 className="mb-1 text-sm font-medium text-[#a0a0b8]">
                   Last Activity
                 </h3>
-                <p className="text-[#f0f0f0]">
+                <p className="text-[#eee]">
                   {project.last_activity
                     ? new Date(project.last_activity).toLocaleDateString()
                     : "None"}

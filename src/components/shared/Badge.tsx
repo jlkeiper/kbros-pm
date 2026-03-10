@@ -4,9 +4,9 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<string, string> = {
-  default: "bg-amber-500/15 text-amber-500",
+  default: "bg-[#e94560]/15 text-[#e94560]",
   success: "bg-green-500/15 text-green-500",
-  warning: "bg-amber-500/15 text-amber-500",
+  warning: "bg-[#e94560]/15 text-[#e94560]",
   danger: "bg-red-500/15 text-red-500",
   muted: "bg-gray-500/15 text-gray-400",
 };

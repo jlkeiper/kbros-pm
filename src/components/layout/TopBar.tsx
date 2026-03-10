@@ -23,16 +23,16 @@ export function TopBar({ pageTitle, lastRunAt, veraStatus }: TopBarProps) {
       ? "text-green-500"
       : veraStatus === "error"
         ? "text-red-500"
-        : "text-[#666]";
+        : "text-[#a0a0b8]";
 
   return (
-    <header className="fixed top-0 left-[240px] right-0 h-[56px] bg-[#1a1a1a] border-b border-[#2a2a2a] flex items-center justify-between px-6 z-10">
-      <h2 className="text-lg font-semibold text-[#f0f0f0]">{pageTitle}</h2>
+    <header className="fixed top-0 left-[240px] right-0 h-[56px] bg-[#16213e] border-b border-white/[0.06] flex items-center justify-between px-6 z-10">
+      <h2 className="text-lg font-semibold text-[#eee]">{pageTitle}</h2>
 
       <div className="flex items-center gap-2 text-sm">
-        <span className="text-[#666]">Vera</span>
+        <span className="text-[#a0a0b8]">Vera</span>
         <Circle size={8} className={`fill-current ${dotColor}`} />
-        <span className="text-[#666]">
+        <span className="text-[#a0a0b8]">
           {lastRunAt ? formatRelativeTime(lastRunAt) : "No data"}
         </span>
       </div>

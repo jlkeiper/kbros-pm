@@ -37,7 +37,7 @@ export default function ReportsPage() {
     return (
       <AppLayout pageTitle="Vera Reports">
         <div className="flex items-center justify-center py-20">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#e94560] border-t-transparent" />
         </div>
       </AppLayout>
     );
@@ -50,8 +50,8 @@ export default function ReportsPage() {
           onClick={() => setFilter("all")}
           className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
             filter === "all"
-              ? "bg-amber-500 text-black"
-              : "text-[#666] hover:text-[#f0f0f0]"
+              ? "bg-[#e94560] text-black"
+              : "text-[#a0a0b8] hover:text-[#eee]"
           }`}
         >
           All Runs
@@ -60,8 +60,8 @@ export default function ReportsPage() {
           onClick={() => setFilter("full")}
           className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
             filter === "full"
-              ? "bg-amber-500 text-black"
-              : "text-[#666] hover:text-[#f0f0f0]"
+              ? "bg-[#e94560] text-black"
+              : "text-[#a0a0b8] hover:text-[#eee]"
           }`}
         >
           Full Runs Only
@@ -69,20 +69,20 @@ export default function ReportsPage() {
       </div>
 
       {reports.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[#666]">No reports found</p>
+        <p className="py-8 text-center text-sm text-[#a0a0b8]">No reports found</p>
       ) : (
         <div className="space-y-3">
           {reports.map((report) => (
             <div
               key={report.id}
-              className="rounded-lg border border-[#2a2a2a] bg-[#1a1a1a]"
+              className="rounded-lg border border-white/[0.06] bg-[#16213e]"
             >
               <button
                 onClick={() => toggleExpand(report.id)}
                 className="flex w-full items-center justify-between px-4 py-3 text-left"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-sm text-[#f0f0f0]">
+                  <span className="text-sm text-[#eee]">
                     {new Date(report.created_at).toLocaleString()}
                   </span>
                   <Badge
@@ -93,25 +93,25 @@ export default function ReportsPage() {
                     <Badge label={`${report.alerts.length} alerts`} variant="danger" />
                   )}
                 </div>
-                <span className="text-xs text-[#666]">
+                <span className="text-xs text-[#a0a0b8]">
                   {expandedIds.has(report.id) ? "Collapse" : "Expand"}
                 </span>
               </button>
 
               {expandedIds.has(report.id) && (
-                <div className="border-t border-[#2a2a2a] px-4 py-3 space-y-3">
+                <div className="border-t border-white/[0.06] px-4 py-3 space-y-3">
                   {report.summary && (
                     <div>
-                      <h4 className="mb-1 text-xs font-medium text-[#666]">
+                      <h4 className="mb-1 text-xs font-medium text-[#a0a0b8]">
                         Summary
                       </h4>
-                      <p className="text-sm text-[#f0f0f0]">{report.summary}</p>
+                      <p className="text-sm text-[#eee]">{report.summary}</p>
                     </div>
                   )}
 
                   {Array.isArray(report.alerts) && report.alerts.length > 0 && (
                     <div>
-                      <h4 className="mb-1 text-xs font-medium text-[#666]">
+                      <h4 className="mb-1 text-xs font-medium text-[#a0a0b8]">
                         Alerts
                       </h4>
                       <div className="space-y-1">
@@ -145,13 +145,13 @@ export default function ReportsPage() {
 
                   <button
                     onClick={() => toggleRaw(report.id)}
-                    className="text-xs text-amber-500 hover:text-amber-400"
+                    className="text-xs text-[#e94560] hover:text-[#ff6b81]"
                   >
                     {showRawIds.has(report.id) ? "Hide Raw JSON" : "Show Raw JSON"}
                   </button>
 
                   {showRawIds.has(report.id) && (
-                    <pre className="max-h-64 overflow-auto rounded bg-[#0f0f0f] p-3 text-xs text-[#666]">
+                    <pre className="max-h-64 overflow-auto rounded bg-[#1a1a2e] p-3 text-xs text-[#a0a0b8]">
                       {JSON.stringify(report.raw, null, 2)}
                     </pre>
                   )}

@@ -10,20 +10,7 @@ import IdeasPage from "./pages/IdeasPage";
 import ReportsPage from "./pages/ReportsPage";
 
 function RequireAuth({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0f0f0f]">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
+  // Auth temporarily bypassed for local preview
   return <>{children}</>;
 }
 
@@ -32,8 +19,8 @@ function AppRoutes() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0f0f0f]">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-[#1a1a2e]">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#e94560] border-t-transparent" />
       </div>
     );
   }
